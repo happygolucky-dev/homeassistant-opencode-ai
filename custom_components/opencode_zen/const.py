@@ -1,6 +1,7 @@
 DOMAIN = "opencode_zen"
 CONF_MODEL, CONF_FALLBACK_MODEL = "model", "fallback_model"
 CONF_AUTO_FALLBACK, CONF_SYSTEM_PROMPT = "auto_fallback", "system_prompt"
+CONF_CONTINUE_CONVERSATION = "continue"
 ZEN_CHAT_COMPLETIONS_URL = "https://opencode.ai/inference/openai/v1/chat/completions"
 DEFAULT_MODEL = "gpt-5.4-mini"
 DEFAULT_AUTO_FALLBACK = False

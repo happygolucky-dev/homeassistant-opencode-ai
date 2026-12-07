@@ -17,14 +17,13 @@ from homeassistant.helpers.selector import (
 
 from . import OpenCodeZenConfigEntry, async_validate_api_key
 from .const import (
-    CONF_AUTO_FALLBACK, CONF_FALLBACK_MODEL, CONF_MODEL, CONF_SYSTEM_PROMPT,
+    CONF_AUTO_FALLBACK, CONF_CONTINUE_CONVERSATION, CONF_FALLBACK_MODEL,
+    CONF_MODEL, CONF_SYSTEM_PROMPT,
     DEFAULT_AUTO_FALLBACK, DEFAULT_MODEL, DOMAIN,
 )
 
 
 class OpenCodeZenConfigFlow(ConfigFlow, domain=DOMAIN):
-    """Configure OpenCode Zen."""
-
     VERSION = 1
 
     async def async_step_user(
@@ -61,14 +60,13 @@ class OpenCodeZenConfigFlow(ConfigFlow, domain=DOMAIN):
 
 
 class OpenCodeZenOptionsFlow(OptionsFlow):
-    """Configure model fallback and prompt."""
-
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         if user_input is not None:
             return self.async_create_entry(title="", data=user_input)
         options = self.config_entry.options
+        continue_followup = options.get(CONF_CONTINUE_CONVERSATION, False)
         schema = vol.Schema({
             vol.Required(
                 CONF_MODEL, default=options.get(CONF_MODEL, DEFAULT_MODEL)
@@ -81,6 +79,9 @@ class OpenCodeZenOptionsFlow(OptionsFlow):
                 CONF_FALLBACK_MODEL,
                 default=options.get(CONF_FALLBACK_MODEL, DEFAULT_MODEL),
             ): TextSelector(),
+            vol.Optional(
+                CONF_CONTINUE_CONVERSATION, default=continue_followup
+            ): BooleanSelector(),
             vol.Optional(
                 CONF_SYSTEM_PROMPT,
                 default=options.get(CONF_SYSTEM_PROMPT, ""),

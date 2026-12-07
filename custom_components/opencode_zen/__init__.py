@@ -15,7 +15,6 @@ PLATFORMS = (Platform.CONVERSATION,)
 
 
 async def async_validate_api_key(session: ClientSession, key: str) -> str | None:
-    """Return a config-flow error key, or None when the key is valid."""
     try:
         async with session.get(
             ZEN_MODELS_URL, headers={"Authorization": f"Bearer {key}"},

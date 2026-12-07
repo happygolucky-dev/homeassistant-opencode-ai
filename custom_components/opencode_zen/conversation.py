@@ -19,6 +19,7 @@ from homeassistant.helpers.json import json_dumps
 from . import OpenCodeZenConfigEntry
 from .const import (
     CONF_AUTO_FALLBACK,
+    CONF_CONTINUE_CONVERSATION,
     CONF_FALLBACK_MODEL,
     CONF_MODEL,
     CONF_SYSTEM_PROMPT,
@@ -61,16 +62,13 @@ class OpenCodeZenConversationEntity(
 
     @property
     def supported_languages(self) -> list[str] | Literal["*"]:
-        """Support all languages accepted by the selected model."""
         return MATCH_ALL
 
     async def async_added_to_hass(self) -> None:
-        """Register as the config entry's conversation agent."""
         await super().async_added_to_hass()
         conversation.async_set_agent(self.hass, self.entry, self)
 
     async def async_will_remove_from_hass(self) -> None:
-        """Unregister the conversation agent."""
         conversation.async_unset_agent(self.hass, self.entry)
         await super().async_will_remove_from_hass()
 
@@ -97,7 +95,10 @@ class OpenCodeZenConversationEntity(
                 "OpenCode Zen could not complete the request"
             ) from err
 
-        return conversation.async_get_result_from_chat_log(user_input, chat_log)
+        result = conversation.async_get_result_from_chat_log(user_input, chat_log)
+        if self.entry.options.get(CONF_CONTINUE_CONVERSATION, False):
+            result.continue_conversation = True
+        return result
 
     async def _async_generate(self, chat_log: conversation.ChatLog) -> None:
         api_instance = chat_log.llm_api

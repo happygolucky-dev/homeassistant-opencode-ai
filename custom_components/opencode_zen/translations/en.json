@@ -27,12 +27,14 @@
           "model": "Primary model ID",
           "auto_fallback": "Automatically use the fallback model if the primary is rejected or rate limited",
           "fallback_model": "Fallback (preferred/paid) model ID",
+          "continue": "Keep the satellite listening after every reply",
           "system_prompt": "Additional system instructions"
         },
         "data_description": {
           "model": "For example: mimo-v2.5-free, gpt-5.4-mini, or another model ID supported by OpenCode Zen.",
           "auto_fallback": "When enabled, HTTP 403, 404, or 429 from the primary model retries the request using the fallback model and the same API key. This may incur usage charges.",
           "fallback_model": "Used only when automatic fallback is enabled and the primary model is rejected or rate limited.",
+          "continue": "Keeps a compatible voice satellite in follow-up mode after responses, until its follow-up timeout expires.",
           "system_prompt": "Home Assistant's Assist instructions and exposed-entity controls are still applied. These instructions are added to that prompt."
         }
       }
