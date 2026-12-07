@@ -1,0 +1,41 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to OpenCode AI",
+        "description": "Enter an OpenCode Console API key beginning with oc_sk_.",
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "Validated against OpenCode Zen's models endpoint."
+        }
+      }
+    },
+    "error": {
+      "invalid_key_format": "The key must begin with oc_sk_.",
+      "invalid_auth": "OpenCode Zen rejected this API key.",
+      "cannot_connect": "Could not reach OpenCode Zen."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Conversation options",
+        "description": "Auto-fallback can incur charges on your OpenCode account. Free Zen models may be unavailable to external clients.",
+        "data": {
+          "model": "Primary model ID",
+          "auto_fallback": "Automatically use the fallback model if the primary is rejected or rate limited",
+          "fallback_model": "Fallback (preferred/paid) model ID",
+          "system_prompt": "Additional system instructions"
+        },
+        "data_description": {
+          "model": "For example: mimo-v2.5-free, gpt-5.4-mini, or another model ID supported by OpenCode Zen.",
+          "auto_fallback": "When enabled, HTTP 403, 404, or 429 from the primary model retries the request using the fallback model and the same API key. This may incur usage charges.",
+          "fallback_model": "Used only when automatic fallback is enabled and the primary model is rejected or rate limited.",
+          "system_prompt": "Home Assistant's Assist instructions and exposed-entity controls are still applied. These instructions are added to that prompt."
+        }
+      }
+    }
+  }
+}
