@@ -57,14 +57,11 @@ class OpenCodeZenConfigFlow(ConfigFlow, domain=DOMAIN):
     def async_get_options_flow(
         config_entry: OpenCodeZenConfigEntry,
     ) -> OpenCodeZenOptionsFlow:
-        return OpenCodeZenOptionsFlow(config_entry)
+        return OpenCodeZenOptionsFlow()
 
 
 class OpenCodeZenOptionsFlow(OptionsFlow):
     """Configure model fallback and prompt."""
-
-    def __init__(self, config_entry: OpenCodeZenConfigEntry) -> None:
-        self.config_entry = config_entry
 
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None
